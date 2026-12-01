@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: "Flutter SDK Documentation — App Logger",
-  description: "Install, configure, and use the Simple App Logger Flutter SDK.",
+  description: "Set up the Flutter SDK and learn how App Logger handles custom fields, ingestion quotas, and log retention.",
 };
 
 const source = readFileSync(
@@ -52,6 +52,16 @@ function getHeadings(markdown: string): DocHeading[] {
     const match = line.match(/^(##|###)\s+(.+)$/);
     return match ? [{ level: match[1].length, title: match[2].replace(/`/g, ""), id: slugify(match[2]) }] : [];
   });
+}
+
+function SectionLinks({ headings }: { headings: DocHeading[] }) {
+  return (
+    <nav aria-label="Documentation sections">
+      {headings.map((heading) => (
+        <a href={`#${heading.id}`} key={heading.id}>{heading.title}</a>
+      ))}
+    </nav>
+  );
 }
 
 function MarkdownDocument({ markdown }: { markdown: string }) {
@@ -130,6 +140,9 @@ function MarkdownDocument({ markdown }: { markdown: string }) {
 export default function DocsPage() {
   const headings = getHeadings(source);
   const sections = headings.filter((heading) => heading.level === 2);
+  const customFieldsIndex = headings.findIndex((heading) => heading.id === "custom-fields");
+  const nextSectionIndex = headings.findIndex((heading, index) => index > customFieldsIndex && heading.level === 2);
+  const customFieldHeadings = headings.slice(customFieldsIndex, nextSectionIndex);
 
   return (
     <div className="docs-page">
@@ -143,16 +156,20 @@ export default function DocsPage() {
           <div className="docs-sidebar-label">Flutter SDK</div>
           <a className="docs-overview-link" href="#simple-app-logger">Overview</a>
           <div className="docs-sidebar-label second">On this page</div>
-          <nav>{sections.map((heading) => <a href={`#${heading.id}`} key={heading.id}>{heading.title}</a>)}</nav>
+          <SectionLinks headings={sections} />
         </aside>
         <article className="docs-article">
           <div className="docs-badge">Flutter package documentation</div>
+          <details className="docs-mobile-sections">
+            <summary>On this page</summary>
+            <SectionLinks headings={sections} />
+          </details>
           <MarkdownDocument markdown={source} />
-          <div className="docs-source-note"><div><b>Documentation source</b><span>This page is rendered from the Simple App Logger SDK README.</span></div><a href="https://github.com/Jifflis/simple_app_logger/blob/main/README.md" target="_blank" rel="noreferrer">Edit on GitHub ↗</a></div>
+          <div className="docs-source-note"><div><b>Flutter SDK source</b><span>Browse the package code and example app.</span></div><a href="https://github.com/Jifflis/simple_app_logger" target="_blank" rel="noreferrer">View on GitHub ↗</a></div>
         </article>
         <aside className="docs-on-page">
-          <span>In this guide</span>
-          {headings.slice(0, 9).map((heading) => <a className={heading.level === 3 ? "nested" : ""} href={`#${heading.id}`} key={heading.id}>{heading.title}</a>)}
+          <span>Custom fields guide</span>
+          {customFieldHeadings.map((heading) => <a className={heading.level === 3 ? "nested" : ""} href={`#${heading.id}`} key={heading.id}>{heading.title}</a>)}
         </aside>
       </div>
     </div>
