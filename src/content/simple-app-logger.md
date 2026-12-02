@@ -4,7 +4,7 @@
 Logger API. It supports durable offline logging, configurable batching,
 automatic retries, and short-lived installation authentication.
 
-Start with [Installation](#installation), browse the [Public API reference](#public-api-reference), or follow the [Custom fields guide](#custom-fields). See [Log ingestion](#log-ingestion) and [Log retention and the sweeper](#log-retention-and-the-sweeper) for how the API accepts and expires logs.
+Start with [Installation](#installation), browse the [Public API reference](#public-api-reference), or read the guides to [monitoring actions](#monitoring-actions) and [custom fields](#custom-fields). See [Log ingestion](#log-ingestion) and [Log retention and the sweeper](#log-retention-and-the-sweeper) for how the API accepts and expires logs.
 
 ## Features
 
@@ -187,17 +187,9 @@ provides no server receipt or delivery ID.
 ## Logging
 
 ```dart
-await SimpleAppLogger.info('Checkout screen opened');
-
-await SimpleAppLogger.warning(
-  'Checkout response was slow',
-  action: 'checkout',
-);
-
-await SimpleAppLogger.error(
-  'Payment request failed',
-  action: 'payments',
-);
+await SimpleAppLogger.info('Application started');
+await SimpleAppLogger.warning('Checkout response was slow');
+await SimpleAppLogger.error('Payment request failed');
 ```
 
 Every log contains a unique event ID, the persistent application instance ID,
@@ -209,6 +201,37 @@ an action, keep it to at most 100 characters. Retries keep the original event ID
 Await a logging method to finish enqueueing while the SDK is active. Use
 `flush()` for an immediate delivery attempt. For confirmation that an event
 reached the API, check the dashboard.
+
+### Monitoring actions
+
+An action is an optional label that groups log events you want to monitor.
+Give an event an `action:` when you want to count it over time, find the
+devices that performed it, or filter logs by it. The log message describes
+what happened in that instance.
+
+**Use actions only for events you intend to monitor in View Actions.** For
+example, monitor completed checkouts or finished onboarding if those events
+matter to your team. Leave `action:` off routine screen visits, menu clicks,
+debug messages, and one-off warnings or errors unless you specifically want
+to track them. Those logs still appear in the log timeline with their message
+and severity. Keeping the action list focused makes the events you care about
+easier to find and compare.
+
+```dart
+// Monitor this event in View Actions.
+await SimpleAppLogger.info(
+  'Checkout completed',
+  action: 'checkout_completed',
+);
+
+// Keep these diagnostics in the log timeline.
+await SimpleAppLogger.warning('Checkout response was slow');
+await SimpleAppLogger.error('Payment request failed');
+```
+
+1. Choose a short, stable action value such as `checkout_completed`. Use the same value each time that event happens. Keep order IDs, timestamps, user identifiers, and other per-event values out of the action.
+2. Open **View Actions** in the dashboard and choose the period you want to review. Select the action to see the associated devices or use the **Action** filter to find matching logs.
+3. To make a label easier to read, a project admin or owner with project-wide access can choose **Manage action → Edit display name**. For example, set **Checkout completed** as the display name for `checkout_completed`. A blank display name shows the original value. The SDK keeps sending the same action value.
 
 ### Unhandled errors
 
@@ -521,7 +544,7 @@ QA and production builds, or experiment groups. App Logger stores the field's
 name and type once per project and stores a separate value for each installation.
 
 Use a custom field for the installation’s current context. Use a log action for
-something that happened at a particular time, such as `checkout_opened`.
+something that happened at a particular time, such as `checkout_opened`. See [Monitoring actions](#monitoring-actions).
 Changing a custom field replaces its value for that installation. Dashboard
 filters use the current value, including when you look at older logs. Record
 historical changes as log events if you need to see when the value changed.
@@ -606,7 +629,7 @@ Open the project you used for SDK initialization.
 | **Devices** | Search by device name, apply filters, switch between cards and table, and open a device's logs. Select its action count to see retained action history. |
 | **Device logs** | Search by message or log ID, filter the timeline, and inspect individual events and device information. |
 | **Users By Country** | Review device activity by country for the selected period and open the associated devices. |
-| **View Actions** | Review tracked actions recorded through `action:` and open the devices associated with an action. |
+| **View Actions** | Review [monitored actions](#monitoring-actions) recorded through `action:` and open the devices associated with an action. |
 | **Top Errors** | Find recurring error messages and open affected device logs. Use the unhandled-errors view for automatically captured Flutter or Dart errors. |
 | **Usage** | Where Usage is enabled, project owners and admins can inspect ingestion totals and daily allowance. |
 
