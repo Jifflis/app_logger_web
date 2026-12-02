@@ -46,7 +46,7 @@ export default function SupportPage() {
             <span>02</span>
             <h2>Privacy requests</h2>
             <p>Ask about your App Logger account or exercise a privacy right.</p>
-            <a href="mailto:privacy@id-makers.com">privacy@id-makers.com →</a>
+            <a href="mailto:privacy@app-logger.com">privacy@app-logger.com →</a>
           </article>
           <article>
             <span>03</span>
@@ -80,7 +80,7 @@ export default function SupportPage() {
           </ol>
           <p className="support-note">
             If you cannot access your account, email {" "}
-            <a href="mailto:privacy@id-makers.com">privacy@id-makers.com</a> from
+            <a href="mailto:privacy@app-logger.com">privacy@app-logger.com</a> from
             the address associated with it. Never email passwords or API keys.
           </p>
         </article>

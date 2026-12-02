@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
             and the controls available to you.
           </p>
           <div className="legal-meta">
-            <span><b>Effective date</b> September 24, 2026</span>
+            <span><b>Effective date</b> December 2, 2026</span>
             <span><b>Service</b> App Logger website, dashboard, API, and SDK</span>
           </div>
         </div>
@@ -64,20 +64,19 @@ export default function PrivacyPolicy() {
           <section id="overview">
             <h2>1. Overview</h2>
             <p>
-              App Logger is an application observability service operated by ID Maker
-              (collectively, “App Logger,” “we,” “us,” or “our”). It includes the App
-              Logger website, dashboard applications, API, and the Simple App Logger
-              SDK (the “Service”).
+              App Logger is an application observability service.
+              This policy applies to the App Logger website, dashboard, API, and
+              Simple App Logger SDK (together, the “Service”).
             </p>
             <div className="legal-callout">
               <strong>If you use the App Logger dashboard</strong>
               <p>We control the account and service-usage information described below.</p>
               <strong>If an app you use includes the App Logger SDK</strong>
               <p>
-                The developer or organization that provides that app decides what events
-                to collect and why. That organization is responsible for its own privacy
-                notices and requests concerning that data. App Logger processes the data
-                for that organization to provide the Service.
+                The developer or organization that provides the app decides which data to
+                collect and why. App Logger processes that data to provide the Service
+                to the customer. Contact the developer about its data collection and
+                requests related to information gathered through its app.
               </p>
             </div>
           </section>
@@ -87,12 +86,12 @@ export default function PrivacyPolicy() {
 
             <h3>Account and authentication information</h3>
             <p>
-              When you create or manage an account, we collect your username, email
-              address, password in hashed form, email-verification status, and account
-              creation date. If you sign in with Google, we receive an identity token and
-              store the provider, provider account identifier, and associated email address.
-              Google and Firebase may also process authentication information under their
-              own privacy terms.
+              We collect your username, email address, verification status, and account
+              creation date. For accounts that use passwords, we store a password hash.
+              When you sign in with Google, we use an identity token to verify your
+              sign-in and associate your provider account identifier and email address
+              with your App Logger account. Google and Firebase may process sign-in
+              data under their own privacy terms.
             </p>
 
             <h3>Workspace and project information</h3>
@@ -110,26 +109,39 @@ export default function PrivacyPolicy() {
             </p>
             <ul>
               <li>log messages, severity levels, tags, event identifiers, and timestamps;</li>
-              <li>device or installation identifiers, device name and model, platform, app version, language, and country;</li>
+              <li>device or installation identifiers, device name and model, platform, app version, language, and approximate country where available;</li>
               <li>session activity, last-active times, watch status, and action events;</li>
-              <li>customer-defined fields and values, which may include text, numbers, dates, email addresses, or other application-specific context; and</li>
-              <li>push-notification tokens when a customer enables that feature.</li>
+              <li>customer-defined fields and values, such as subscription plan or experiment group;</li>
+              <li>error messages and stack traces when automatic error reporting is enabled; and</li>
+              <li>push-notification tokens when a customer uses that feature.</li>
             </ul>
             <p>
-              Log messages and custom fields are defined by the customer. They may contain
-              personal information if a customer or its app places personal information in
-              those fields. Customers should avoid sending sensitive information that is not
-              needed for application monitoring.
+              Log messages and custom fields can contain personal information if a
+              customer supplies it. Customers should limit what they send to information
+              needed for monitoring and keep passwords, payment details, and secret
+              tokens out of logs and custom fields. The API can use a request’s IP
+              address to estimate the device’s country.
             </p>
 
-            <h3>Technical, security, and local-device information</h3>
+            <h3>Website diagnostics and browser storage</h3>
+            <p>
+              When website diagnostics are enabled, the site records page paths, link
+              and button interactions, and browser error messages. It may send browser
+              and operating system details, device language, and a randomly generated
+              browser identifier. The site uses local storage to keep that identifier
+              across visits. We use this information to understand website behavior and
+              investigate errors.
+            </p>
+
+            <h3>Service operations and security</h3>
             <p>
               We process request details such as request path, method, response status,
               timing, project or account identifiers, app version, and pseudonymized source
               or installation identifiers for security auditing, reliability, rate limiting,
               and abuse prevention. The dashboard may store session tokens and preferences
               on your device or in browser storage so you can remain signed in and use the
-              Service. The public website does not currently use advertising trackers.
+              Service. The Flutter SDK can store pending logs and metadata requests
+              locally and retry delivery when the device can reconnect.
             </p>
           </section>
 
@@ -167,19 +179,29 @@ export default function PrivacyPolicy() {
 
           <section id="retention">
             <h2>5. Retention and deletion</h2>
+            <h3>Project logs</h3>
             <p>
-              We retain account information while an account is active and as reasonably
-              necessary to provide the Service, resolve disputes, secure the Service, and meet
-              legal obligations. Customer telemetry is retained according to the applicable
-              project settings, customer instructions, and operational requirements.
+              The project’s effective plan determines how long the Service retains
+              logs. The retention period starts when the API receives a log. A
+              background worker removes expired logs, so cleanup may occur after the
+              cutoff. The project’s log retention period applies to log rows. We keep
+              related records such as account information, device records, and project
+              settings as needed to operate the Service.
+            </p>
+            <p><Link href="/docs#log-retention-and-the-sweeper">Read how project log retention works</Link>.</p>
+            <h3>Account deletion</h3>
+            <p>
+              In the App Logger dashboard, open <strong>Privacy &amp; account</strong> and
+              select <strong>Delete account</strong>. We ask you to verify your identity
+              before completing deletion. This deletes your account and projects you own,
+              including their associated data, subject to applicable retention obligations.
+              Limited records may remain temporarily in backups or be retained for
+              security, legal obligations, or dispute resolution.
             </p>
             <p>
-              Project owners can remove individual project resources through available Service
-              controls. Account holders may request account deletion using the contact details
-              below. Deletion from active systems may not be immediate, and limited copies can
-              remain temporarily in backups, security records, or records we must retain by law.
-              If your information was submitted by an App Logger customer, direct your request
-              to the developer or organization responsible for that app first.
+              If you cannot sign in, follow the <Link href="/support#delete-account">account
+              deletion instructions</Link>. For personal information submitted by another
+              app, contact the developer or organization that operates it.
             </p>
           </section>
 
@@ -250,9 +272,9 @@ export default function PrivacyPolicy() {
             <h2>11. Contact us</h2>
             <p>
               For privacy questions or requests, email {" "}
-              <a href="mailto:privacy@id-makers.com">privacy@id-makers.com</a>. Please include
-              enough detail for us to understand your request, but do not send passwords, API
-              keys, access tokens, or sensitive log content by email.
+              <a href="mailto:privacy@app-logger.com">privacy@app-logger.com</a>. Please include
+              enough detail to identify the request. Keep passwords, API keys, access
+              tokens, and sensitive log content out of your message.
             </p>
           </section>
         </article>
