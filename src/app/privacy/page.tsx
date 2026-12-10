@@ -272,7 +272,7 @@ export default function PrivacyPolicy() {
             <h2>11. Contact us</h2>
             <p>
               For privacy questions or requests, email {" "}
-              <a href="mailto:privacy@app-logger.com">privacy@app-logger.com</a>. Please include
+              <a href="mailto:jifflisotomier@gmail.com">jifflisotomier@gmail.com</a>. Please include
               enough detail to identify the request. Keep passwords, API keys, access
               tokens, and sensitive log content out of your message.
             </p>
