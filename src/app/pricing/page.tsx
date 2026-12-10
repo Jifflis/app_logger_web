@@ -40,7 +40,7 @@ export default function PricingPage() {
             <h2 id="free-plan">Free</h2>
             <p className={styles.price}>$0</p>
             <a className="button button-primary" href="https://app.app-logger.com/">Open App Logger</a>
-            <Link className={styles.setup} href="/docs#basic-setup">Set up the Flutter SDK</Link>
+            <a className={styles.setup} href="https://pub.dev/packages/simple_app_logger">Set up the Flutter SDK</a>
           </div>
 
           <div className={styles.details}>
