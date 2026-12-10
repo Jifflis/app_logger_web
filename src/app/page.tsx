@@ -45,7 +45,7 @@ export default function Home() {
           <div className="eyebrow"><span /> Observability built for Flutter teams</div>
           <h1>Know what your app is doing <em>in the wild.</em></h1>
           <p className="hero-lead">Collect reliable logs, understand real devices, and trace problems from first signal to full context—all in one focused workspace.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#get-started">Start logging <ArrowIcon /></a><a className="button button-secondary" href="#workflow">See how it works</a></div>
+          <div className="hero-actions"><a className="button button-primary" href={sdkPackageUrl}>Start logging <ArrowIcon /></a><a className="button button-secondary" href="#workflow">See how it works</a></div>
         </div>
 
         <div className="hero-visual">
