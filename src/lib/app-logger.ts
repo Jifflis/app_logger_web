@@ -115,16 +115,20 @@ async function initializeBrowser() {
 
 export const AppLogger = {
   initialize() {
-    initialization ??= initializeBrowser();
+    initialization ??= initializeBrowser().then((initialized) => {
+      if (!initialized) initialization = undefined;
+      return initialized;
+    });
     return initialization;
   },
 
   async log(level: LogLevel, message: string, tag = "website") {
+    const occurredAt = new Date().toISOString();
     if (!(await this.initialize())) return false;
 
     return post("/api/logs", {
       instance_id: getInstanceId(),
-      actual_log_time: new Date().toISOString(),
+      actual_log_time: occurredAt,
       message: message.slice(0, 500),
       level,
       tag: tag.slice(0, 80),

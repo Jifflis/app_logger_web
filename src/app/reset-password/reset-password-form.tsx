@@ -86,7 +86,7 @@ export default function ResetPasswordForm({ token }: { token?: string }) {
       <p>Use at least 8 characters. Your reset link can only be used once.</p>
 
       {token ? (
-        <form className="password-reset-form" onSubmit={submit}>
+        <form className="password-reset-form" aria-label="Password reset" data-log-action="web_submit_password_reset" onSubmit={submit}>
           <label htmlFor="password">New password</label>
           <input
             id="password"

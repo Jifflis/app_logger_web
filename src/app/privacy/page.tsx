@@ -126,7 +126,8 @@ export default function PrivacyPolicy() {
             <h3>Website diagnostics and browser storage</h3>
             <p>
               When website diagnostics are enabled, the site records page paths, link
-              and button interactions, and browser error messages. It may send browser
+              and button interactions, form submissions, and browser error messages. It does
+              not collect form field values for website diagnostics. It may send browser
               and operating system details, device language, and a randomly generated
               browser identifier. The site uses local storage to keep that identifier
               across visits. We use this information to understand website behavior and
