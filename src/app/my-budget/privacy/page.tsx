@@ -147,6 +147,7 @@ export default function MyBudgetPrivacyPolicy() {
               Please leave financial records, passcodes, and recovery codes out of
               your message.
             </p>
+            <p>For help with the app, visit <Link href="/my-budget/support">My Budgeter Support</Link>.</p>
             <p>We will post policy updates here and revise the effective date above.</p>
           </section>
         </article>
